@@ -169,20 +169,7 @@ LOG:  request for BRIN range summarization for index "brin_wi_idx" page 128 was 
   </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="function">BrinOpcInfo *opcInfo(Oid type_oid)</code></span></dt><dd><p>
       Returns internal information about the indexed columns' summary data.
       The return value must point to a palloc'd <code class="structname">BrinOpcInfo</code>,
-      which has this definition:
-</p><pre class="programlisting">
-typedef struct BrinOpcInfo
-{
-    /* Number of columns stored in an index column of this opclass */
-    uint16      oi_nstored;
-
-    /* Opaque pointer for the opclass' private use */
-    void       *oi_opaque;
-
-    /* Type cache entries of the stored columns */
-    TypeCacheEntry *oi_typcache[FLEXIBLE_ARRAY_MEMBER];
-} BrinOpcInfo;
-</pre><p>
+      which is defined in <code class="filename">src/include/access/brin_internal.h</code>.
       <code class="structname">BrinOpcInfo</code>.<code class="structfield">oi_opaque</code> can be used by the
       operator class routines to pass information between support functions
       during an index scan.
@@ -205,7 +192,7 @@ typedef struct BrinOpcInfo
       attribute of the tuple so that it additionally represents the new value.
       If any modification was done to the tuple, <code class="literal">true</code> is
       returned.
-     </p></dd><dt><span class="term"><code class="function">bool unionTuples(BrinDesc *bdesc, BrinValues *a,
+     </p></dd><dt><span class="term"><code class="function">bool union(BrinDesc *bdesc, BrinValues *a,
        BrinValues *b)</code></span></dt><dd><p>
       Consolidates two index tuples. Given two index tuples, modifies the
       indicated attribute of the first of them so that it represents both tuples.

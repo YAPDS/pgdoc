@@ -924,6 +924,23 @@ CREATE DATABASE foo WITH TEMPLATE template0;
    option will be automatically enabled by the subscriber if the subscription
    had been originally created with <code class="literal">two_phase = true</code> option.
   </p><p>
+   If a subscription has been created with the
+   <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-CONFLICT-LOG-DESTINATION"><code class="literal">conflict_log_destination</code></a>
+   option set to <code class="literal">table</code> or <code class="literal">all</code>,
+   <span class="application">pg_dump</span> does not dump its conflict log table
+   or its contents, and neither the table nor the <code class="literal">pg_conflict</code>
+   schema can be selected with <code class="option">-t</code> or <code class="option">-n</code>.  The
+   table is managed by the system together with the subscription, and its name
+   is derived from the subscription's OID, which can be different after a restore.
+   Restoring the subscription creates a new, empty conflict log table
+   instead.  Privileges, comments and security labels that had been set on
+   the old conflict log table or on the <code class="literal">pg_conflict</code> schema
+   are not restored, and must be set again after the restore if needed.
+   Objects that depend on a conflict log table, such as
+   views, materialized views, etc., are dumped but cannot be restored, as the
+   table does not exist under that name after a restore.  Drop them before
+   dumping and recreate them afterwards.
+  </p><p>
    It is generally recommended to use the <code class="option">-X</code>
    (<code class="option">--no-psqlrc</code>) option when restoring a database from a
    plain text <span class="application">pg_dump</span> script to ensure a clean

@@ -176,6 +176,9 @@ typedef struct BrinOpcInfo
     /* Number of columns stored in an index column of this opclass */
     uint16      oi_nstored;
 
+    /* Regular processing of NULLs in BrinValues? */
+    bool        oi_regular_nulls;
+
     /* Opaque pointer for the opclass' private use */
     void       *oi_opaque;
 
@@ -205,7 +208,7 @@ typedef struct BrinOpcInfo
       attribute of the tuple so that it additionally represents the new value.
       If any modification was done to the tuple, <code class="literal">true</code> is
       returned.
-     </p></dd><dt><span class="term"><code class="function">bool unionTuples(BrinDesc *bdesc, BrinValues *a,
+     </p></dd><dt><span class="term"><code class="function">bool union(BrinDesc *bdesc, BrinValues *a,
        BrinValues *b)</code></span></dt><dd><p>
       Consolidates two index tuples. Given two index tuples, modifies the
       indicated attribute of the first of them so that it represents both tuples.
