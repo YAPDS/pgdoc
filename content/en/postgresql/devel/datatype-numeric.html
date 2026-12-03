@@ -349,7 +349,7 @@ ALTER SEQUENCE <em class="replaceable"><code>tablename</code></em>_<em class="re
         be "holes" or gaps in the sequence of values which appears in the
         column, even if no rows are ever deleted.  A value allocated
         from the sequence is still "used up" even if a row containing that
-        value is never successfully inserted into the table column.  This
+        value is never successfully inserted into the table.  This
         may happen, for example, if the inserting transaction rolls back.
         See <code class="literal">nextval()</code> in <a class="xref" href="functions-sequence.html" title="9.18. Sequence Manipulation Functions">Section 9.18</a>
         for details.
