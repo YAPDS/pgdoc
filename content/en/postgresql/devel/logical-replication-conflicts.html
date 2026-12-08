@@ -159,6 +159,22 @@ DETAIL:  <em class="replaceable"><code>detailed_explanation</code></em>[: <em cl
      <code class="literal">pg_conflict_log_&lt;subid&gt;</code>. The predefined
      schema of this table is detailed in
      <a class="xref" href="logical-replication-conflicts.html#LOGICAL-REPLICATION-CONFLICT-LOG-SCHEMA" title="Table 29.3. Conflict Log Table Schema">Table 29.3</a>.
+    </p><p>
+     The conflict log destination and the conflict log table of each
+     subscription in the current database can be found in
+     <a class="link" href="catalog-pg-subscription.html" title="52.54. pg_subscription"><code class="structname">pg_subscription</code></a>:
+</p><pre class="programlisting">
+SELECT subname, subconflictlogdest,
+       subconflictlogrelid::regclass AS conflict_log_table
+FROM pg_subscription
+WHERE subdbid = (SELECT oid FROM pg_database
+                 WHERE datname = current_database());
+ subname | subconflictlogdest |        conflict_log_table
+---------+--------------------+-----------------------------------
+ sub1    | log                | -
+ sub2    | all                | pg_conflict.pg_conflict_log_16402
+(2 rows)
+</pre><p>
     </p><div class="note"><h3 class="title">Note</h3><p>
       Only resolved conflicts (logged at <code class="literal">LOG</code> level where the
       apply transaction continues) are recorded in the conflict log table.

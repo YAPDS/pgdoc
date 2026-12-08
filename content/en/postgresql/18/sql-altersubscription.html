@@ -155,6 +155,10 @@ ALTER SUBSCRIPTION <em class="replaceable"><code>name</code></em> RENAME TO <em 
       <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-FAILOVER"><code class="literal">failover</code></a>
       option is enabled.
      </p><p>
+      The <code class="literal">slot_name</code> parameter cannot be specified together
+      with <code class="literal">failover</code> or <code class="literal">two_phase = false</code>
+      in the same command.
+     </p><p>
       The <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-FAILOVER"><code class="literal">failover</code></a>
       and <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-TWO-PHASE"><code class="literal">two_phase</code></a>
       parameters can only be altered when the subscription is disabled.

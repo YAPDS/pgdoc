@@ -253,8 +253,11 @@ OPTIONS (ADD password_required 'false');
        first if this option was enabled.
       </p><p>
        Note that this option doesn't currently support the case where the
-       remote table is (or was once) inherited.  This is an implementation
-       restriction that might be fixed in a future release.
+       remote table is (or was once) inherited.  Also note that if the foreign
+       server's encoding doesn't match the local one, it doesn't currently
+       support remote column names containing non-ASCII characters either.
+       These are implementation restrictions that might be fixed in future
+       releases.
       </p></dd></dl></div></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-REMOTE-EXECUTION"><div class="titlepage"><div><div><h4 class="title">F.40.1.4. Remote Execution Options <a href="#POSTGRES-FDW-OPTIONS-REMOTE-EXECUTION" class="id_link">#</a></h4></div></div></div><p>
     By default, only <code class="literal">WHERE</code> clauses using built-in operators and
     functions will be considered for execution on the remote server.  Clauses

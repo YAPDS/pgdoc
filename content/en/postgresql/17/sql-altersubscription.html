@@ -152,6 +152,9 @@ ALTER SUBSCRIPTION <em class="replaceable"><code>name</code></em> RENAME TO <em 
       even when the subscription's
       <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-FAILOVER"><code class="literal">failover</code></a>
       option is enabled.
+     </p><p>
+      The <code class="literal">slot_name</code> parameter cannot be specified together
+      with <code class="literal">failover</code> in the same command.
      </p></dd><dt id="SQL-ALTERSUBSCRIPTION-PARAMS-SKIP"><span class="term"><code class="literal">SKIP ( <em class="replaceable"><code>skip_option</code></em> = <em class="replaceable"><code>value</code></em> )</code></span> <a href="#SQL-ALTERSUBSCRIPTION-PARAMS-SKIP" class="id_link">#</a></dt><dd><p>
       Skips applying all changes of the remote transaction.  If incoming data
       violates any constraints, logical replication will stop until it is
