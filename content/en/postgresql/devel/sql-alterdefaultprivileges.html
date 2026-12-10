@@ -151,6 +151,12 @@ REVOKE [ GRANT OPTION FOR ]
    altered, it is necessary to reverse the changes in its default privileges
    or use <code class="command">DROP OWNED BY</code> to get rid of the default privileges entry
    for the role.
+  </p><p>
+   Default privileges are not applied to the
+   <a class="link" href="logical-replication-conflicts.html#LOGICAL-REPLICATION-CONFLICT-TABLE-BASED-LOGGING" title="29.8.1.2. Table-based logging">conflict
+   log tables</a> that subscriptions create in the
+   <a class="link" href="ddl-schemas.html#DDL-SCHEMAS-CONFLICT" title="5.11.6. The Conflict Schema"><code class="literal">pg_conflict</code></a>
+   schema.  Privileges on a conflict log table must be granted explicitly.
   </p></div><div class="refsect1" id="SQL-ALTERDEFAULTPRIVILEGES-EXAMPLES"><h2>Examples</h2><p>
    Grant SELECT privilege to everyone for all tables (and views) you
    subsequently create in schema <code class="literal">myschema</code>, and allow

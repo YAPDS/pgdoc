@@ -175,6 +175,20 @@ WHERE subdbid = (SELECT oid FROM pg_database
  sub2    | all                | pg_conflict.pg_conflict_log_16402
 (2 rows)
 </pre><p>
+    </p><p>
+     The conflict log table is owned by the subscription owner.  To allow
+     other roles to access it, privileges on it must be granted with
+     <a class="link" href="sql-grant.html" title="GRANT"><code class="command">GRANT</code></a>; default
+     privileges set with
+     <a class="link" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES"><code class="command">ALTER DEFAULT PRIVILEGES</code></a>
+     are not applied to it.  Only the system can add or change rows in the
+     table, so granting <code class="literal">INSERT</code> or
+     <code class="literal">UPDATE</code> has no effect.  Granting
+     <code class="literal">SELECT</code>, <code class="literal">DELETE</code> or
+     <code class="literal">TRUNCATE</code> allows other roles to read or remove rows.
+     Privileges granted on the table are lost if the table is dropped, for
+     example when <code class="literal">conflict_log_destination</code> is changed to
+     <code class="literal">log</code>.
     </p><div class="note"><h3 class="title">Note</h3><p>
       Only resolved conflicts (logged at <code class="literal">LOG</code> level where the
       apply transaction continues) are recorded in the conflict log table.

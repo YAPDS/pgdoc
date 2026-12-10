@@ -180,30 +180,51 @@ WITH ( MODULUS <em class="replaceable"><code>numeric_literal</code></em>, REMAIN
       or <code class="command">UPDATE</code> commands; it does not cause rows already
       in the table to change.
      </p></dd><dt id="SQL-ALTERTABLE-DESC-SET-DROP-NOT-NULL"><span class="term"><code class="literal">SET</code>/<code class="literal">DROP NOT NULL</code></span> <a href="#SQL-ALTERTABLE-DESC-SET-DROP-NOT-NULL" class="id_link">#</a></dt><dd><p>
-      These forms change whether a column is marked to allow null
-      values or to reject null values.
+      These forms change whether a column is marked to allow or to
+      reject null values by creating, validating, or removing a
+      not-null constraint.
      </p><p>
       <code class="literal">SET NOT NULL</code> may only be applied to a column
       provided none of the records in the table contain a
       <code class="literal">NULL</code> value for the column.  Ordinarily this is
       checked during the <code class="literal">ALTER TABLE</code> by scanning the
-      entire table, unless <code class="literal">NOT VALID</code> is specified;
-      however, if a valid <code class="literal">CHECK</code> constraint exists
-      (and is not dropped in the same command) which proves no
+      entire table; however, if a valid <code class="literal">CHECK</code> constraint
+      exists (and is not dropped in the same command) which proves no
       <code class="literal">NULL</code> can exist, then the table scan is skipped.
-      If a column has an invalid not-null constraint,
-      <code class="literal">SET NOT NULL</code> validates it.
      </p><p>
-      If this table is a partition, one cannot perform <code class="literal">DROP NOT NULL</code>
-      on a column if it is marked <code class="literal">NOT NULL</code> in the parent
-      table.  To drop the <code class="literal">NOT NULL</code> constraint from all the
+      If the column has an invalid not-null constraint,
+      <code class="literal">SET NOT NULL</code> validates it by scanning the table.
+      Unless <code class="literal">ONLY</code> is given, descendant tables'
+      constraints that are not already valid are validated too; if the table
+      has descendants, <code class="literal">ONLY</code> is an error, unless the
+      constraint is <code class="literal">NO INHERIT</code>, which can only be
+      validated using <code class="literal">ONLY</code>.
+     </p><p>
+      If the column has no not-null constraint, a new one is created.
+      Unless <code class="literal">ONLY</code> is given, it is also created in
+      descendant tables that lack one.  If any descendant has an invalid
+      not-null constraint on the column, or a <code class="literal">NO INHERIT</code>
+      one, the command fails; an invalid constraint must be validated first.
+      With <code class="literal">ONLY</code>, a table that is not partitioned but has
+      inheritance children gets a <code class="literal">NO INHERIT</code> constraint
+      and descendants are not examined; for a partitioned table that has
+      partitions, <code class="literal">ONLY</code> is rejected.
+     </p><p>
+      <code class="literal">DROP NOT NULL</code> removes the constraint from the table.
+      If <code class="literal">ONLY</code> is specified, the constraint is not removed
+      from descendants. If <code class="literal">ONLY</code> is not specified, the
+      constraint may still be kept in some descendants, if they inherit it
+      from another parent or they have a local definition thereof.
+      If the table is a partition, the constraint cannot be removed if
+      a corresponding constraint exists in the parent table.
+      To drop the <code class="literal">NOT NULL</code> constraint from all the
       partitions, perform <code class="literal">DROP NOT NULL</code> on the parent
-      table.  Even if there is no <code class="literal">NOT NULL</code> constraint on the
+      table.
+     </p><p>
+      Even if there is no <code class="literal">NOT NULL</code> constraint on the
       parent, such a constraint can still be added to individual partitions,
       if desired; that is, the children can disallow nulls even if the parent
-      allows them, but not the other way around.  It is also possible to drop
-      the <code class="literal">NOT NULL</code> constraint from <code class="literal">ONLY</code>
-      the parent table, which does not remove it from the children.
+      allows them, but not the other way around.
      </p></dd><dt id="SQL-ALTERTABLE-DESC-SET-EXPRESSION"><span class="term"><code class="literal">SET EXPRESSION AS</code></span> <a href="#SQL-ALTERTABLE-DESC-SET-EXPRESSION" class="id_link">#</a></dt><dd><p>
       This form replaces the expression of a generated column.  Existing data
       in a stored generated column is rewritten and all the future changes
@@ -406,7 +427,12 @@ WITH ( MODULUS <em class="replaceable"><code>numeric_literal</code></em>, REMAIN
       In addition to changing the inheritability status of the constraint,
       in the case where a non-inheritable constraint is being marked
       inheritable, if the table has children, an equivalent constraint
-      will be added to them. If marking an inheritable constraint as
+      will be added to them.  For a not-null constraint, the added
+      constraints are <code class="literal">NOT VALID</code> if the constraint being
+      marked inheritable is; if it is valid, the command fails when a child
+      already has an invalid not-null constraint on the column, which must be
+      validated first.
+      If marking an inheritable constraint as
       non-inheritable on a table with children, then the corresponding
       constraint on children will be marked as no longer inherited,
       but not removed.
