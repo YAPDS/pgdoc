@@ -10,9 +10,9 @@ url = "/postgresql/19/mvcc-caveats.html"
 <div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="5" align="center">13.6. Caveats</th></tr><tr><td width="10%" align="left"><a accesskey="p" href="mvcc-serialization-failure-handling.html" title="13.5. Serialization Failure Handling">Prev</a> </td><td width="10%" align="left"><a accesskey="u" href="mvcc.html" title="Chapter 13. Concurrency Control">Up</a></td><th width="60%" align="center">Chapter 13. Concurrency Control</th><td width="10%" align="right"><a accesskey="h" href="index.html" title="PostgreSQL 19.0 Documentation">Home</a></td><td width="10%" align="right"> <a accesskey="n" href="locking-indexes.html" title="13.7. Locking and Indexes">Next</a></td></tr></table><hr /></div><div class="sect1" id="MVCC-CAVEATS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">13.6. Caveats <a href="#MVCC-CAVEATS" class="id_link">#</a></h2></div></div></div><p>
     Some commands, currently only <a class="link" href="sql-truncate.html" title="TRUNCATE"><code class="command">TRUNCATE</code></a>, the
     table-rewriting forms of <a class="link" href="sql-altertable.html" title="ALTER TABLE"><code class="command">ALTER
-    TABLE</code></a> and <code class="command">REPACK</code> with
+    TABLE</code></a>, and <code class="command">REPACK</code> with
     the <code class="literal">CONCURRENTLY</code> option, are not
-    MVCC-safe.  This means that after the truncation or rewrite commits, the
+    MVCC-safe.  This means that after the truncation, rewrite, or repack commits, the
     table will appear empty to concurrent transactions, if they are using a
     snapshot taken before the command committed.  This will only be an
     issue for a transaction that did not access the table in question
@@ -23,6 +23,13 @@ url = "/postgresql/19/mvcc-caveats.html"
     table contents for successive queries on the target table, but they
     could cause visible inconsistency between the contents of the target
     table and other tables in the database.
+   </p><p>
+    (<code class="command">REPACK (CONCURRENTLY)</code> differs in that it holds
+    only <code class="literal">SHARE UPDATE EXCLUSIVE</code> for most of its run,
+    so other transactions can still access the table's original
+    contents until it requests <code class="literal">ACCESS EXCLUSIVE</code> at
+    the end.  <code class="command">REPACK</code> then has to wait for any such
+    transaction to complete before it can finish.)
    </p><p>
     Support for the Serializable transaction isolation level has not yet
     been added to hot standby replication targets (described in

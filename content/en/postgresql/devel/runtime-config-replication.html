@@ -63,6 +63,8 @@ url = "/postgresql/devel/runtime-config-replication.html"
        </span> <a href="#GUC-MAX-REPACK-REPLICATION-SLOTS" class="id_link">#</a></dt><dd><p>
          Specifies the maximum number of replication slots for use of
          the <code class="command">REPACK</code> command.  The default is 5.
+         With a value of zero, <code class="command">REPACK</code> cannot be used
+         with the <code class="literal">CONCURRENTLY</code> option.
          This parameter can only be set at server start.
         </p></dd><dt id="GUC-MAX-REPLICATION-SLOTS"><span class="term"><code class="varname">max_replication_slots</code> (<code class="type">integer</code>)
        <a id="id-1.6.6.9.5.3.3.1.3" class="indexterm"></a>

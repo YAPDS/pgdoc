@@ -189,8 +189,15 @@ REPACK [ ( <em class="replaceable"><code>option</code></em> [, ...] ) ] USING IN
      <code class="command">REPACK</code> with the <code class="literal">CONCURRENTLY</code>
      option is not MVCC-safe.  After the repacking transaction commits,
      the table will appear empty to concurrent transactions, if they are
-     using a snapshot taken before repacking started.
+     using a snapshot taken before the repacking transaction committed.
+     That includes a snapshot taken while <code class="command">REPACK</code> was
+     running.
      See <a class="xref" href="mvcc-caveats.html" title="13.6. Caveats">Section 13.6</a> for more details.
+    </p><p>
+     To prevent the use of the <code class="literal">CONCURRENTLY</code> option on a
+     server, set <a class="xref" href="runtime-config-replication.html#GUC-MAX-REPACK-REPLICATION-SLOTS">max_repack_replication_slots</a> to
+     zero.  <code class="command">REPACK</code> without
+     <code class="literal">CONCURRENTLY</code> remains available.
     </p></div><p>
     <code class="command">REPACK</code> copies the contents of the table
     (ignoring dead tuples) into a new file, sorted by the specified index,

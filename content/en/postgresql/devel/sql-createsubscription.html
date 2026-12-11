@@ -86,9 +86,11 @@ CREATE SUBSCRIPTION <em class="replaceable"><code>subscription_name</code></em>
           is <code class="literal">true</code>.
          </p></dd><dt id="SQL-CREATESUBSCRIPTION-PARAMS-WITH-SLOT-NAME"><span class="term"><code class="literal">slot_name</code> (<code class="type">string</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-PARAMS-WITH-SLOT-NAME" class="id_link">#</a></dt><dd><p>
           Name of the publisher's replication slot to use.  The default is
-          to use the name of the subscription for the slot name. The name cannot
-          be <code class="literal">pg_conflict_detection</code> as it is reserved for the
-          conflict detection.
+          to use the name of the subscription for the slot name, in which
+          case the subscription name must be a valid replication slot name
+          (see <a class="xref" href="warm-standby.html#STREAMING-REPLICATION-SLOTS-MANIPULATION" title="26.2.6.1. Querying and Manipulating Replication Slots">Section 26.2.6.1</a>).
+          The name cannot be <code class="literal">pg_conflict_detection</code> as it
+          is reserved for the conflict detection.
          </p><p>
           Setting <code class="literal">slot_name</code> to <code class="literal">NONE</code>
           means there will be no replication slot associated with the
@@ -97,7 +99,10 @@ CREATE SUBSCRIPTION <em class="replaceable"><code>subscription_name</code></em>
           <code class="literal">false</code>.  Use this when you will be creating the
           replication slot later manually. See
           <a class="xref" href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT" title="29.2.3. Examples: Deferred Logical Replication Slot Creation">Section 29.2.3</a>
-          for examples.
+          for examples.  Note that a replication slot named
+          <code class="literal">none</code> cannot be used by a subscription, and a
+          subscription named <code class="literal">none</code> requires
+          <code class="literal">slot_name</code> to be specified.
          </p><p>
           When setting <code class="literal">slot_name</code> to a valid name and
           <code class="literal">create_slot</code> to <code class="literal">false</code>, the
