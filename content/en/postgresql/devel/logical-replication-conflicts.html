@@ -28,44 +28,44 @@ url = "/postgresql/devel/logical-replication-conflicts.html"
     The supported conflict cases are:
     </p><div class="variablelist"><dl class="variablelist"><dt id="CONFLICT-INSERT-EXISTS"><span class="term"><code class="literal">insert_exists</code></span> <a href="#CONFLICT-INSERT-EXISTS" class="id_link">#</a></dt><dd><p>
         Inserting a row that violates a <code class="literal">NOT DEFERRABLE</code>
-        unique constraint. Note that to log the origin and commit
-        timestamp details of the conflicting key,
+        unique constraint. To log the origin and commit timestamp details of
+        the conflicting key, ensure that
         <a class="link" href="runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP"><code class="varname">track_commit_timestamp</code></a>
-        should be enabled on the subscriber. In this case, an error will be
-        raised until the conflict is resolved manually.
+        is enabled on the subscriber. This conflict raises an error, and
+        replication cannot proceed until the conflict is resolved manually.
        </p></dd><dt id="CONFLICT-UPDATE-ORIGIN-DIFFERS"><span class="term"><code class="literal">update_origin_differs</code></span> <a href="#CONFLICT-UPDATE-ORIGIN-DIFFERS" class="id_link">#</a></dt><dd><p>
         Updating a row that was previously modified by another origin.
-        Note that this conflict can only be detected when
+        This conflict can only be detected when
         <a class="link" href="runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP"><code class="varname">track_commit_timestamp</code></a>
         is enabled on the subscriber. Currently, the update is always applied
         regardless of the origin of the local row.
        </p></dd><dt id="CONFLICT-UPDATE-EXISTS"><span class="term"><code class="literal">update_exists</code></span> <a href="#CONFLICT-UPDATE-EXISTS" class="id_link">#</a></dt><dd><p>
         The updated value of a row violates a <code class="literal">NOT DEFERRABLE</code>
-        unique constraint. Note that to log the origin and commit
-        timestamp details of the conflicting key,
+        unique constraint. To log the origin and commit timestamp details of
+        the conflicting key, ensure that
         <a class="link" href="runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP"><code class="varname">track_commit_timestamp</code></a>
-        should be enabled on the subscriber. In this case, an error will be
-        raised until the conflict is resolved manually. Note that when updating a
-        partitioned table, if the updated row value satisfies another partition
-        constraint resulting in the row being inserted into a new partition, the
-        <code class="literal">insert_exists</code> conflict may arise if the new row
-        violates a <code class="literal">NOT DEFERRABLE</code> unique constraint.
+        is enabled on the subscriber. This conflict raises an error, and
+        replication cannot proceed until the conflict is resolved manually.
+        When an update moves a row to another partition, an <code class="literal">insert_exists</code>
+        conflict, rather than <code class="literal">update_exists</code>, may arise if
+        the insertion violates a <code class="literal">NOT DEFERRABLE</code> unique
+        constraint.
        </p></dd><dt id="CONFLICT-UPDATE-DELETED"><span class="term"><code class="literal">update_deleted</code></span> <a href="#CONFLICT-UPDATE-DELETED" class="id_link">#</a></dt><dd><p>
-        The tuple to be updated was concurrently deleted by another origin. The
-        update will simply be skipped in this scenario. Note that this conflict
+        The row to be updated was concurrently deleted by another origin. The
+        update will simply be skipped in this scenario. This conflict
         can only be detected when
         <a class="link" href="runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP"><code class="varname">track_commit_timestamp</code></a>
-        and <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-RETAIN-DEAD-TUPLES"><code class="literal">retain_dead_tuples</code></a>
-        are enabled. Note that if a tuple cannot be found due to the table being
-        truncated, only an <code class="literal">update_missing</code> conflict will
-        arise. Additionally, if the tuple was deleted by the same origin, an
-        <code class="literal">update_missing</code> conflict will arise.
+        is enabled on the subscriber and
+        <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-RETAIN-DEAD-TUPLES"><code class="literal">retain_dead_tuples</code></a>
+        is enabled for the subscription. If the row cannot be found because
+        the table was truncated, or if the row was deleted by the same origin,
+        an <code class="literal">update_missing</code> conflict arises instead.
        </p></dd><dt id="CONFLICT-UPDATE-MISSING"><span class="term"><code class="literal">update_missing</code></span> <a href="#CONFLICT-UPDATE-MISSING" class="id_link">#</a></dt><dd><p>
         The row to be updated was not found. The update will simply be
         skipped in this scenario.
        </p></dd><dt id="CONFLICT-DELETE-ORIGIN-DIFFERS"><span class="term"><code class="literal">delete_origin_differs</code></span> <a href="#CONFLICT-DELETE-ORIGIN-DIFFERS" class="id_link">#</a></dt><dd><p>
-        Deleting a row that was previously modified by another origin. Note that
-        this conflict can only be detected when
+        Deleting a row that was previously modified by another origin.
+        This conflict can only be detected when
         <a class="link" href="runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP"><code class="varname">track_commit_timestamp</code></a>
         is enabled on the subscriber. Currently, the delete is always applied
         regardless of the origin of the local row.
@@ -74,11 +74,11 @@ url = "/postgresql/devel/logical-replication-conflicts.html"
         skipped in this scenario.
        </p></dd><dt id="CONFLICT-MULTIPLE-UNIQUE-CONFLICTS"><span class="term"><code class="literal">multiple_unique_conflicts</code></span> <a href="#CONFLICT-MULTIPLE-UNIQUE-CONFLICTS" class="id_link">#</a></dt><dd><p>
         Inserting or updating a row violates multiple
-        <code class="literal">NOT DEFERRABLE</code> unique constraints. Note that to log
-        the origin and commit timestamp details of conflicting keys, ensure
-        that <a class="link" href="runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP"><code class="varname">track_commit_timestamp</code></a>
-        is enabled on the subscriber. In this case, an error will be raised until
-        the conflict is resolved manually.
+        <code class="literal">NOT DEFERRABLE</code> unique constraints. To log the
+        origin and commit timestamp details of conflicting keys, ensure that
+        <a class="link" href="runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP"><code class="varname">track_commit_timestamp</code></a>
+        is enabled on the subscriber. This conflict raises an error, and
+        replication cannot proceed until the conflict is resolved manually.
        </p></dd></dl></div><p>
       Note that there are other conflict scenarios, such as exclusion constraint
       violations. Currently, we do not provide additional details for them in the
@@ -142,7 +142,10 @@ DETAIL:  <em class="replaceable"><code>detailed_explanation</code></em>[: <em cl
           as the corresponding column values.
          </p></li><li class="listitem"><p>
           <em class="replaceable"><code>column_value</code></em> is the column value.
-          The large column values are truncated to 64 bytes.
+          For <code class="literal">local row</code>, <code class="literal">remote row</code>, and
+          <code class="literal">replica identity full</code> cases, column values longer
+          than 64 bytes are truncated to 64 bytes. Key values, including those
+          of a replica identity key, are shown in full.
          </p></li><li class="listitem"><p>
           Note that in case of <code class="literal">multiple_unique_conflicts</code> conflict,
           multiple <em class="replaceable"><code>detailed_explanation</code></em>
@@ -385,12 +388,11 @@ CONTEXT:  processing remote data for replication origin "pg_16395" during "INSER
     and the next LSN of the finish LSN (i.e., 0/014C0379).  The current position of
     origins can be seen in the <a class="link" href="view-pg-replication-origin-status.html" title="53.21. pg_replication_origin_status">
     <code class="structname">pg_replication_origin_status</code></a> system view.
-    Please note that skipping the whole transaction includes skipping changes that
-    might not violate any constraint.  This can easily make the subscriber
-    inconsistent.
+    Skipping the whole transaction also skips changes that might not violate
+    any constraint, which can easily make the subscriber inconsistent.
     The additional details regarding conflicting rows, such as their origin and
     commit timestamp can be seen in the <code class="literal">DETAIL</code> line of the
-    log. But note that this information is only available when
+    log. However, this information is only available when
     <a class="link" href="runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP"><code class="varname">track_commit_timestamp</code></a>
     is enabled on the subscriber. Users can use this information to decide
     whether to retain the local change or adopt the remote alteration. For
