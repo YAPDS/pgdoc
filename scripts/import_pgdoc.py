@@ -74,7 +74,7 @@ def prepare_postgres_sources(source: Path, versions, postgres_source: Path,
             # Fetch history on both sides of the cutoff without cloning the full repository.
             since = (snapshot - timedelta(days=30)).isoformat()
             subprocess.run(
-                ["git", "-C", str(postgres_source), "fetch", "--quiet", "--no-tags",
+                ["git", "-C", str(postgres_source), "fetch", "--quiet", "--no-tags", "--no-auto-gc",
                  f"--shallow-since={since}", "origin", "+refs/heads/master:refs/remotes/origin/master"],
                 check=True,
             )
@@ -89,12 +89,16 @@ def fetch_postgres_commits(remote: str, destination: Path, commits):
     """Fetch only the PostgreSQL revisions needed by the Chinese manuals."""
     subprocess.run(["git", "init", "--quiet", str(destination)], check=True)
     subprocess.run(["git", "-C", str(destination), "remote", "add", "origin", remote], check=True)
-    for version, commit in commits.items():
-        subprocess.run(
-            ["git", "-C", str(destination), "fetch", "--quiet", "--no-tags", "--depth", "1",
-             "origin", f"+{commit}:refs/heads/pgdoc-{version}"],
-            check=True,
-        )
+    if not commits:
+        return
+    # Update the shallow boundary for all versions in one fetch. Disable
+    # automatic maintenance in this temporary repository between fetches.
+    refspecs = [f"+{commit}:refs/heads/pgdoc-{version}" for version, commit in commits.items()]
+    subprocess.run(
+        ["git", "-C", str(destination), "fetch", "--quiet", "--no-tags", "--no-auto-gc",
+         "--depth", "1", "origin", *refspecs],
+        check=True,
+    )
 
 
 def fetch_pgdoc(remote: str, destination: Path):

@@ -144,6 +144,18 @@ class ImportTests(unittest.TestCase):
             subprocess.run(["git", "-C", str(staged), "checkout", "--detach", "--quiet", commit], check=True)
             self.assertEqual((staged / "configure.ac").read_text(encoding="utf-8"), "PostgreSQL source")
 
+    def test_pgdoc_fetches_stable_commits_in_one_shallow_fetch(self):
+        with patch.object(import_pgdoc.subprocess, "run") as run:
+            import_pgdoc.fetch_postgres_commits("local-mirror", Path("/tmp/postgres"), {
+                "19": "commit19", "18": "commit18", "17": "commit17",
+            })
+        fetches = [call.args[0] for call in run.call_args_list if "fetch" in call.args[0]]
+        self.assertEqual(fetches, [[
+            "git", "-C", "/tmp/postgres", "fetch", "--quiet", "--no-tags", "--no-auto-gc",
+            "--depth", "1", "origin", "+commit19:refs/heads/pgdoc-19",
+            "+commit18:refs/heads/pgdoc-18", "+commit17:refs/heads/pgdoc-17",
+        ]])
+
     def test_pgdoc_selects_new_pg20_baseline_when_snapshot_changes(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
