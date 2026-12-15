@@ -90,8 +90,8 @@ url = "/postgresql/19/functions-admin.html"
         however only superusers can cancel superuser backends.
         As an exception, roles with privileges of
         <code class="literal">pg_signal_autovacuum_worker</code> are permitted to
-        cancel autovacuum worker processes, which are otherwise considered
-        superuser backends.
+        cancel autovacuum worker processes and the parallel workers they
+        launch, which are otherwise considered superuser backends.
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
         <a id="id-1.5.8.35.4.5.2.2.2.1.1.1" class="indexterm"></a>
         <code class="function">pg_log_backend_memory_contexts</code> ( <em class="parameter"><code>pid</code></em> <code class="type">integer</code> )
@@ -144,8 +144,8 @@ url = "/postgresql/19/functions-admin.html"
         however only superusers can terminate superuser backends.
         As an exception, roles with privileges of
         <code class="literal">pg_signal_autovacuum_worker</code> are permitted to
-        terminate autovacuum worker processes, which are otherwise considered
-        superuser backends.
+        terminate autovacuum worker processes and the parallel workers they
+        launch, which are otherwise considered superuser backends.
        </p>
        <p>
         If <em class="parameter"><code>timeout</code></em> is not specified or zero, this

@@ -823,7 +823,8 @@ EXCLUDE NO OTHERS
    </p><p>
     Instead of an expression, <code class="literal">*</code> can be written in
     the output list as a shorthand for all the columns of the selected
-    rows.  Also, you can write <code class="literal"><em class="replaceable"><code>table_name</code></em>.*</code> as a
+    rows (not including <a class="link" href="ddl-system-columns.html" title="5.6. System Columns">system
+    columns</a>).  Also, you can write <code class="literal"><em class="replaceable"><code>table_name</code></em>.*</code> as a
     shorthand for the columns coming from just that table.  In these
     cases it is not possible to specify new names with <code class="literal">AS</code>;
     the output column names will be the same as the table columns' names.
