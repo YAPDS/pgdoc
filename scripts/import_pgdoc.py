@@ -109,6 +109,21 @@ def fetch_pgdoc(remote: str, destination: Path):
     )
 
 
+def stage_postgres_source(source: Path, destination: Path, version: str, revision: str):
+    commit = subprocess.run(
+        ["git", "-C", str(source), "rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}"],
+        check=True, capture_output=True, text=True,
+    ).stdout.strip()
+    # Fetch the selected commit explicitly, including when it is reachable
+    # only through the source repository's remote-tracking master branch.
+    fetch_postgres_commits(source.resolve().as_uri(), destination, {version: commit})
+    subprocess.run(
+        ["git", "-C", str(destination), "checkout", "--detach", "--quiet", commit],
+        check=True,
+    )
+    return commit
+
+
 def import_pgdoc(source: Path, version: str, html_dir: Path = None,
                  postgres_source: Path = None, postgres_commit: str = None):
     if not VERSION.fullmatch(version):
@@ -150,15 +165,7 @@ def import_pgdoc(source: Path, version: str, html_dir: Path = None,
                     postgres_commit = (pg20_snapshot_commit(postgres_source, snapshot) if snapshot
                                        else recorded_postgres_commits((version,))[version])
                 staged_postgres = Path(temporary) / "postgres"
-                subprocess.run(
-                    ["git", "clone", "--shared", "--no-checkout", "--quiet",
-                     str(postgres_source.resolve()), str(staged_postgres)],
-                    check=True,
-                )
-                subprocess.run(
-                    ["git", "-C", str(staged_postgres), "checkout", "--detach", "--quiet", postgres_commit],
-                    check=True,
-                )
+                postgres_commit = stage_postgres_source(postgres_source, staged_postgres, version, postgres_commit)
                 build_env["PGDOC_SOURCE_DIR"] = str(staged_postgres)
                 build_env["PGDOC_SOURCE_COMMIT"] = postgres_commit
             subprocess.run(["make", "-C", str(staged_manual), "html"], check=True, env=build_env)

@@ -139,9 +139,7 @@ class ImportTests(unittest.TestCase):
             destination = root / "fetched"
             import_pgdoc.fetch_postgres_commits(str(upstream), destination, {"devel": commit})
             staged = root / "staged"
-            subprocess.run(["git", "clone", "--shared", "--no-checkout", "--quiet",
-                            str(destination), str(staged)], check=True)
-            subprocess.run(["git", "-C", str(staged), "checkout", "--detach", "--quiet", commit], check=True)
+            self.assertEqual(import_pgdoc.stage_postgres_source(destination, staged, "devel", commit), commit)
             self.assertEqual((staged / "configure.ac").read_text(encoding="utf-8"), "PostgreSQL source")
 
     def test_pgdoc_fetches_stable_commits_in_one_shallow_fetch(self):
@@ -187,10 +185,16 @@ class ImportTests(unittest.TestCase):
                             f"# PG20 baseline (snapshot {day}-Oct-2026 08:22 UTC).\n"
                             f"PGDOC_SOURCE_SHA256 ?= {sha * 64}\n", encoding="utf-8",
                         )
-                        _, selected = import_pgdoc.prepare_postgres_sources(
+                        fetched, selected = import_pgdoc.prepare_postgres_sources(
                             root, ("devel", "18"), None, upstream.as_uri(), root / f"fetched-{day}",
                         )
                         self.assertEqual(selected, {"devel": expected, "18": commits[2]})
+                        staged = root / f"staged-{day}"
+                        self.assertEqual(import_pgdoc.stage_postgres_source(fetched, staged, "devel", expected),
+                                         expected)
+                        self.assertEqual(subprocess.check_output(
+                            ["git", "-C", str(staged), "rev-parse", "HEAD"], text=True,
+                        ).strip(), expected)
 
     def test_pgdoc_sync_fetches_only_needed_postgres_commits(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -236,7 +240,9 @@ class ImportTests(unittest.TestCase):
             (source / "bin/build_standalone_docsrc.sh").write_text("#!/bin/sh\n", encoding="utf-8")
 
             def run(command, **kwargs):
-                if command[:2] == ["git", "clone"]:
+                if "rev-parse" in command and "--verify" in command:
+                    return CompletedProcess(command, 0, "abc123\n", "")
+                if command[:2] == ["git", "init"]:
                     Path(command[-1]).mkdir()
                 if command[0] == "make":
                     built_html = Path(command[2]) / "html"
