@@ -94,12 +94,12 @@ ALTER PUBLICATION <em class="replaceable"><code>name</code></em> RENAME TO <em c
   </p><p>
    You must own the publication to use <code class="command">ALTER PUBLICATION</code>.
    Adding a table to a publication additionally requires owning that table.
-   The <code class="literal">ADD TABLES IN SCHEMA</code>,
-   <code class="literal">SET TABLES IN SCHEMA</code>, <code class="literal">SET ALL TABLES</code>,
-   and <code class="literal">SET ALL SEQUENCES</code> to a publication requires the
-   invoking user to be a superuser.
+   Using any of the following clauses requires the invoking user to be a
+   superuser: <code class="literal">ADD TABLES IN SCHEMA</code>,
+   <code class="literal">SET TABLES IN SCHEMA</code>, <code class="literal">SET ALL TABLES</code>, or
+   <code class="literal">SET ALL SEQUENCES</code>.
    To alter the owner, you must be able to <code class="literal">SET ROLE</code> to the
-   new owning role, and that role must have <code class="literal">CREATE</code>
+   new owning role, and that role must have the <code class="literal">CREATE</code>
    privilege on the database.
    Also, the new owner of a
    <a class="link" href="sql-createpublication.html#SQL-CREATEPUBLICATION-PARAMS-FOR-TABLES-IN-SCHEMA"><code class="literal">FOR TABLES IN SCHEMA</code></a>

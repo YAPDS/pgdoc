@@ -22,9 +22,13 @@ DATABASE <em class="replaceable"><code>connection_target</code></em>
 
         </p><div class="variablelist"><dl class="variablelist"><dt id="ECPG-SQL-CONNECT-CONNECTION-TARGET-DATABASE-NAME"><span class="term">[ <em class="replaceable"><code>database_name</code></em> ] [ <code class="literal">@</code><em class="replaceable"><code>host</code></em> ] [ <code class="literal">:</code><em class="replaceable"><code>port</code></em> ]</span> <a href="#ECPG-SQL-CONNECT-CONNECTION-TARGET-DATABASE-NAME" class="id_link">#</a></dt><dd><p>
             Connect over TCP/IP
-           </p></dd><dt id="ECPG-SQL-CONNECT-CONNECTION-TARGET-UNIX-DOMAIN-SOCKETS"><span class="term"><code class="literal">unix:postgresql://</code><em class="replaceable"><code>host</code></em> [ <code class="literal">:</code><em class="replaceable"><code>port</code></em> ] <code class="literal">/</code> [ <em class="replaceable"><code>database_name</code></em> ] [ <code class="literal">?</code><em class="replaceable"><code>connection_option</code></em> ]</span> <a href="#ECPG-SQL-CONNECT-CONNECTION-TARGET-UNIX-DOMAIN-SOCKETS" class="id_link">#</a></dt><dd><p>
-            Connect over Unix-domain sockets
-           </p></dd><dt id="ECPG-SQL-CONNECT-CONNECTION-TARGET-TCP-IP"><span class="term"><code class="literal">tcp:postgresql://</code><em class="replaceable"><code>host</code></em> [ <code class="literal">:</code><em class="replaceable"><code>port</code></em> ] <code class="literal">/</code> [ <em class="replaceable"><code>database_name</code></em> ] [ <code class="literal">?</code><em class="replaceable"><code>connection_option</code></em> ]</span> <a href="#ECPG-SQL-CONNECT-CONNECTION-TARGET-TCP-IP" class="id_link">#</a></dt><dd><p>
+           </p></dd><dt id="ECPG-SQL-CONNECT-CONNECTION-TARGET-UNIX-DOMAIN-SOCKETS"><span class="term"><code class="literal">unix:postgresql://localhost</code> [ <code class="literal">:</code><em class="replaceable"><code>port</code></em> ] [ <code class="literal">/</code> [ <em class="replaceable"><code>database_name</code></em> ] ] [ <code class="literal">?</code><em class="replaceable"><code>connection_option</code></em> ]</span> <a href="#ECPG-SQL-CONNECT-CONNECTION-TARGET-UNIX-DOMAIN-SOCKETS" class="id_link">#</a></dt><dd><p>
+            Connect over Unix-domain sockets.  The
+            <em class="replaceable"><code>port</code></em> specifies the socket file name
+            extension.  To select a non-default socket directory, specify
+            a <code class="literal">host</code> connection option.  See
+            <a class="xref" href="ecpg-connect.html#ECPG-CONNECTING" title="34.2.1. Connecting to the Database Server">Section 34.2.1</a> for details.
+           </p></dd><dt id="ECPG-SQL-CONNECT-CONNECTION-TARGET-TCP-IP"><span class="term"><code class="literal">tcp:postgresql://</code><em class="replaceable"><code>host</code></em> [ <code class="literal">:</code><em class="replaceable"><code>port</code></em> ] [ <code class="literal">/</code> [ <em class="replaceable"><code>database_name</code></em> ] ] [ <code class="literal">?</code><em class="replaceable"><code>connection_option</code></em> ]</span> <a href="#ECPG-SQL-CONNECT-CONNECTION-TARGET-TCP-IP" class="id_link">#</a></dt><dd><p>
             Connect over TCP/IP
            </p></dd><dt id="ECPG-SQL-CONNECT-CONNECTION-TARGET-CONSTANT"><span class="term">SQL string constant</span> <a href="#ECPG-SQL-CONNECT-CONNECTION-TARGET-CONSTANT" class="id_link">#</a></dt><dd><p>
             containing a value in one of the above forms
@@ -33,6 +37,12 @@ DATABASE <em class="replaceable"><code>connection_target</code></em>
             or <code class="type">VARCHAR[]</code> containing a value in one of the
             above forms
            </p></dd></dl></div><p>
+       </p><p>
+        In the <code class="literal">tcp:</code> and <code class="literal">unix:</code> forms,
+        the slash before the database name can be omitted only when the
+        connection target is specified as a string constant or host variable.
+        When the target is written directly, the slash is required even if
+        the database name is omitted.
        </p></dd><dt id="ECPG-SQL-CONNECT-CONNECTION-NAME"><span class="term"><em class="replaceable"><code>connection_name</code></em></span> <a href="#ECPG-SQL-CONNECT-CONNECTION-NAME" class="id_link">#</a></dt><dd><p>
         An optional identifier for the connection, so that it can be
         referred to in other commands.  This can be an SQL identifier
@@ -54,7 +64,7 @@ DATABASE <em class="replaceable"><code>connection_target</code></em>
 </p><pre class="programlisting">
 EXEC SQL CONNECT TO "connectdb" AS main;
 EXEC SQL CONNECT TO "connectdb" AS second;
-EXEC SQL CONNECT TO "unix:postgresql://200.46.204.71/connectdb" AS main USER connectuser;
+EXEC SQL CONNECT TO "tcp:postgresql://192.0.2.1/connectdb" AS main USER connectuser;
 EXEC SQL CONNECT TO "unix:postgresql://localhost/connectdb" AS main USER connectuser;
 EXEC SQL CONNECT TO 'connectdb' AS main;
 EXEC SQL CONNECT TO 'unix:postgresql://localhost/connectdb' AS main USER :user;

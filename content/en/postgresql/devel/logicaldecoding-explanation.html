@@ -152,7 +152,7 @@ url = "/postgresql/devel/logicaldecoding-explanation.html"
       synchronized using the <a class="link" href="functions-admin.html#PG-SYNC-REPLICATION-SLOTS">
       <code class="function">pg_sync_replication_slots</code></a> function on the standby.
       However, unlike automatic synchronization, it does not perform incremental
-      updates. It retries cyclically until all the failover slots that existed on
+      updates. It keeps retrying until all the failover slots that existed on the
       primary at the start of the function call are synchronized. Any slots created
       after the function begins will not be synchronized. In contrast, automatic
       synchronization via <code class="varname">sync_replication_slots</code> provides

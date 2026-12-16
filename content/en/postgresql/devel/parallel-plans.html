@@ -45,8 +45,8 @@ url = "/postgresql/devel/parallel-plans.html"
         The results of a parallel btree scan are returned in sorted order
         within each worker process.
       </p></li><li class="listitem"><p>
-        In a <span class="emphasis"><em>parallel tid range scan</em></span>, the range of blocks
-        will be subdivided into smaller ranges which are shared among the
+        In a <span class="emphasis"><em>parallel TID range scan</em></span>, the range of blocks
+        will be subdivided into smaller ranges that are shared among the
         cooperating processes.  Each worker process will complete the scanning
         of its given range of blocks before requesting an additional range of
         blocks.

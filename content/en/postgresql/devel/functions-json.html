@@ -2143,7 +2143,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
         → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
        </p>
        <p>
-        String with the longest string containing only spaces or the
+        String with the longest substring containing only spaces or the
         characters in <em class="replaceable"><code>characters</code></em> removed from the
         start of <em class="replaceable"><code>string</code></em>
        </p>
@@ -2159,7 +2159,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
         → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
        </p>
        <p>
-        String with the longest string containing only spaces or the
+        String with the longest substring containing only spaces or the
         characters in <em class="replaceable"><code>characters</code></em> removed from the
         end of <em class="replaceable"><code>string</code></em>
        </p>
@@ -2175,7 +2175,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
         → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
        </p>
        <p>
-        String with the longest string containing only spaces or the
+        String with the longest substring containing only spaces or the
         characters in <em class="replaceable"><code>characters</code></em> removed from the
         start and end of <em class="replaceable"><code>string</code></em>
        </p>
@@ -2469,7 +2469,7 @@ $.* ? (@ like_regex "^\\d+$")
    SQL/JSON functions <code class="literal">JSON_EXISTS()</code>,
    <code class="literal">JSON_QUERY()</code>, and <code class="literal">JSON_VALUE()</code>
    described in <a class="xref" href="functions-json.html#FUNCTIONS-SQLJSON-QUERYING" title="Table 9.55. SQL/JSON Query Functions">Table 9.55</a> can be used
-   to query JSON documents.  Each of these functions apply a
+   to query JSON documents.  Each of these functions applies a
    <em class="replaceable"><code>path_expression</code></em> (an SQL/JSON path query) to a
    <em class="replaceable"><code>context_item</code></em> (the document).  See
    <a class="xref" href="functions-json.html#FUNCTIONS-SQLJSON-PATH" title="9.17.2. The SQL/JSON Path Language">Section 9.17.2</a> for more details on what

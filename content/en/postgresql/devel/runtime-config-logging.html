@@ -536,7 +536,7 @@ local0.*    /var/log/postgresql
        </p></dd><dt id="GUC-LOG-AUTOVACUUM-MIN-DURATION"><span class="term"><code class="varname">log_autovacuum_min_duration</code> (<code class="type">integer</code>)
       <a id="id-1.6.6.11.5.3.4.1.3" class="indexterm"></a>
       </span> <a href="#GUC-LOG-AUTOVACUUM-MIN-DURATION" class="id_link">#</a></dt><dd><p>
-        Causes vacuum action executed by autovacuum to be logged if it ran for at
+        Causes each vacuum action executed by autovacuum to be logged if it ran for at
         least the specified amount of time.  Setting this to zero logs
         all vacuum actions by autovacuum. <code class="literal">-1</code> disables logging
         vacuum actions by autovacuum. If this value is specified without units,
@@ -553,7 +553,7 @@ local0.*    /var/log/postgresql
        </p></dd><dt id="GUC-LOG-AUTOANALYZE-MIN-DURATION"><span class="term"><code class="varname">log_autoanalyze_min_duration</code> (<code class="type">integer</code>)
       <a id="id-1.6.6.11.5.3.5.1.3" class="indexterm"></a>
       </span> <a href="#GUC-LOG-AUTOANALYZE-MIN-DURATION" class="id_link">#</a></dt><dd><p>
-        Causes analyze action executed by autovacuum to be logged if it ran for at
+        Causes each analyze action executed by autovacuum to be logged if it ran for at
         least the specified amount of time.  Setting this to zero logs
         all analyze actions by autovacuum. <code class="literal">-1</code> disables logging
         analyze actions by autovacuum. If this value is specified without units,

@@ -15,19 +15,19 @@ url = "/postgresql/devel/pgbuffercache.html"
   It also offers a low-level way to evict data from it, for testing
   purposes.
  </p><a id="id-1.11.7.35.4" class="indexterm"></a><a id="id-1.11.7.35.5" class="indexterm"></a><a id="id-1.11.7.35.6" class="indexterm"></a><a id="id-1.11.7.35.7" class="indexterm"></a><a id="id-1.11.7.35.8" class="indexterm"></a><a id="id-1.11.7.35.9" class="indexterm"></a><a id="id-1.11.7.35.10" class="indexterm"></a><a id="id-1.11.7.35.11" class="indexterm"></a><a id="id-1.11.7.35.12" class="indexterm"></a><a id="id-1.11.7.35.13" class="indexterm"></a><p>
-  This module provides the <code class="function">pg_buffercache_pages()</code>
-  function (wrapped in the <code class="structname">pg_buffercache</code> view), the
-  <code class="function">pg_buffercache_os_pages()</code> function (wrapped in the
+  This module provides the following functions: <code class="function">pg_buffercache_pages()</code>
+  (wrapped in the <code class="structname">pg_buffercache</code> view),
+  <code class="function">pg_buffercache_os_pages()</code> (wrapped in the
   <code class="structname">pg_buffercache_os_pages</code> and
-  <code class="structname">pg_buffercache_numa</code> views), the
-  <code class="function">pg_buffercache_summary()</code> function, the
-  <code class="function">pg_buffercache_usage_counts()</code> function, the
-  <code class="function">pg_buffercache_evict()</code> function, the
-  <code class="function">pg_buffercache_evict_relation()</code> function, the
-  <code class="function">pg_buffercache_evict_all()</code> function, the
-  <code class="function">pg_buffercache_mark_dirty()</code> function, the
-  <code class="function">pg_buffercache_mark_dirty_relation()</code> function and the
-  <code class="function">pg_buffercache_mark_dirty_all()</code> function.
+  <code class="structname">pg_buffercache_numa</code> views),
+  <code class="function">pg_buffercache_summary()</code>,
+  <code class="function">pg_buffercache_usage_counts()</code>,
+  <code class="function">pg_buffercache_evict()</code>,
+  <code class="function">pg_buffercache_evict_relation()</code>,
+  <code class="function">pg_buffercache_evict_all()</code>,
+  <code class="function">pg_buffercache_mark_dirty()</code>,
+  <code class="function">pg_buffercache_mark_dirty_relation()</code>, and
+  <code class="function">pg_buffercache_mark_dirty_all()</code>.
  </p><p>
   The <code class="function">pg_buffercache_pages()</code> function returns a set of
   records, each row describing the state of one shared buffer entry. The
@@ -35,7 +35,7 @@ url = "/postgresql/devel/pgbuffercache.html"
   convenient use.
  </p><p>
   The <code class="function">pg_buffercache_os_pages()</code> function provides OS
-  pages mappings for shared buffer entries. When its argument is
+  page mappings for shared buffer entries. When its argument is
   <code class="literal">true</code>, it also provides <acronym class="acronym">NUMA</acronym> node
   mappings for shared buffer entries (this information is not part of
   <code class="function">pg_buffercache_pages()</code> itself, as it is much
@@ -349,7 +349,7 @@ url = "/postgresql/devel/pgbuffercache.html"
    relation identifier instead of buffer identifier. It tries to mark all
    buffers dirty for all forks in that relation.
    It returns the number of buffers marked as dirty, the number of buffers
-   already dirty and the number of buffers skipped because already pinned or
+   already dirty and the number of buffers skipped because they are already pinned or
    invalid.
    The result is immediately out of date upon return, as the buffer might
    become valid again at any time due to concurrent activity. The function is
@@ -362,7 +362,7 @@ url = "/postgresql/devel/pgbuffercache.html"
    <code class="function">pg_buffercache_mark_dirty_all()</code> tries to mark all
    buffers dirty in the buffer pool.
    It returns the number of buffers marked as dirty, the number of buffers
-   already dirty and the number of buffers skipped because already pinned or
+   already dirty and the number of buffers skipped because they are already pinned or
    invalid.
    The result is immediately out of date upon return, as the buffer might
    become valid again at any time due to concurrent activity. The function is

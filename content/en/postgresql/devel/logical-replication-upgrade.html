@@ -69,8 +69,8 @@ url = "/postgresql/devel/logical-replication-upgrade.html"
      As a result, even if
      <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-RETAIN-DEAD-TUPLES"><code class="literal">retain_dead_tuples</code></a>
      is enabled, the upgraded subscriber may be unable to detect conflicts or
-     log relevant commit timestamps and origins when applying changes from the
-     publisher occurred before the upgrade. Additionally, immediately after the
+     log relevant commit timestamps and origins when applying changes that
+     occurred on the publisher before the upgrade. Additionally, immediately after the
      upgrade, the vacuum may remove the deleted rows that are required for
      conflict detection. This can affect the changes that were not replicated
      before the upgrade. To ensure consistent conflict tracking, users should

@@ -70,10 +70,10 @@ url = "/postgresql/devel/pgtesttiming.html"
    instruction (used for general timing needs, such as
    <code class="varname">track_io_timing</code>) and the <code class="command">RDTSC</code>
    instruction (used for <code class="command">EXPLAIN ANALYZE</code>).  At the end
-   of the output, the <acronym class="acronym">TSC</acronym> frequency, which may either be
-   sourced from CPU information directly, or the alternate calibration
-   mechanism are shown, as well as whether the <acronym class="acronym">TSC</acronym> clock
-   source will be used by default.
+   of the output, the <acronym class="acronym">TSC</acronym> frequency, which may be
+   sourced either from CPU information directly or from the alternate
+   calibration mechanism, is shown, as well as whether the
+   <acronym class="acronym">TSC</acronym> clock source will be used by default.
   </p><p>
    The example results below show system clock timing where 99.99% of loops
    took between 16 and 63 nanoseconds.  In the second block, we can see that

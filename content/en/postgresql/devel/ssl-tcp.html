@@ -323,8 +323,8 @@ openssl x509 -req -in server.csr -text -days 365 \
     used.
     </p><div class="table" id="HOSTNAME-VALUES"><p class="title"><strong>Table 18.3. Hostname Field Values</strong></p><div class="table-contents"><table class="table" summary="Hostname Field Values" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Host entry</th><th>Hostname extension</th><th>Description</th></tr></thead><tbody><tr><td><em class="replaceable"><code>hostname</code></em></td><td>Required</td><td>
          Certificate and key to use for connections to the host specified in
-         the connection.  Multiple hostnames can be defined by using a comma
-         separated list. The certificate and key will be used for connections
+         the connection.  Multiple hostnames can be defined by using a
+         comma-separated list. The certificate and key will be used for connections
          to all hosts in the list.
         </td></tr><tr><td><code class="literal">/no_sni/</code></td><td>Not allowed</td><td>
          Certificate and key to use for connections with no

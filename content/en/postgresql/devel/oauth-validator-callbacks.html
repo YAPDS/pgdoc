@@ -85,7 +85,7 @@ typedef struct ValidatorModuleResult
     validator to ensure that the token carries enough privileges for the user to
     log in under the indicated <em class="replaceable"><code>role</code></em>.
    </p></div><div class="sect2" id="OAUTH-VALIDATOR-CALLBACK-SHUTDOWN"><div class="titlepage"><div><div><h3 class="title">50.3.3. Shutdown Callback <a href="#OAUTH-VALIDATOR-CALLBACK-SHUTDOWN" class="id_link">#</a></h3></div></div></div><p>
-    The <code class="function">shutdown_cb</code> callback is executed when the server
+    The <code class="function">shutdown_cb</code> callback is executed when the
     backend has finished validating tokens for the connection. If the validator
     module has any allocated state, this callback should free it to avoid
     resource leaks.

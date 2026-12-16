@@ -837,7 +837,7 @@ analyze threshold = analyze base threshold + analyze scale factor * number of tu
      <span class="productname">PostgreSQL</span> 19 (i.e., the order the tables are
      listed in the <code class="literal">pg_class</code> system catalog), set all of the
      aforementioned "weight" parameters to <code class="literal">0.0</code>.  Otherwise,
-     these "weight" parameters are multiplied to their respective component
+     these "weight" parameters are multiplied by their respective component
      scores.  For example, raising
      <a class="xref" href="runtime-config-vacuum.html#GUC-AUTOVACUUM-ANALYZE-SCORE-WEIGHT">autovacuum_analyze_score_weight</a> to
      <code class="literal">2.0</code> effectively doubles the

@@ -300,12 +300,12 @@ url = "/postgresql/devel/app-pgcreatesubscriber.html"
       as end of the recovery as soon as a consistent state is reached (WAL
       should be applied until the replication start location) and multiple
       recovery targets that can cause a failure.  This step finishes once the
-      server ends standby mode and is accepting read-write transactions.  If
+      server ends standby mode and is accepting read-write transactions.  If the
       <code class="option">--recovery-timeout</code> option is set,
       <span class="application">pg_createsubscriber</span> terminates if recovery
-      does not end until the given number of seconds.  Upon completion, the
+      does not end within the given number of seconds.  Upon completion, the
       included configuration file is renamed to
-      <code class="filename">pg_createsubscriber.conf.disabled</code> so as it is no
+      <code class="filename">pg_createsubscriber.conf.disabled</code> so that it is no
       longer loaded on subsequent restarts.
      </p></li><li class="step"><p>
       Create a subscription for each specified database on the target server.

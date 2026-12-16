@@ -305,12 +305,12 @@ url = "/postgresql/devel/progress-reporting.html"
        <code class="structfield">bytes_processed</code> <code class="type">bigint</code>
       </p>
       <p>
-       Number of bytes already processed by <code class="command">COPY</code> command.
+       Number of bytes already processed by the <code class="command">COPY</code> command.
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
        <code class="structfield">bytes_total</code> <code class="type">bigint</code>
       </p>
       <p>
-       Size of source file for <code class="command">COPY FROM</code> command in bytes.
+       Size of the source file for the <code class="command">COPY FROM</code> command in bytes.
        It is set to <code class="literal">0</code> if not available.
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
        <code class="structfield">tuples_processed</code> <code class="type">bigint</code>
@@ -329,7 +329,7 @@ url = "/postgresql/devel/progress-reporting.html"
       <p>
        Number of tuples skipped because they contain malformed data.
        This counter only advances when
-       <code class="literal">ignore</code> is specified to the <code class="literal">ON_ERROR</code>
+       <code class="literal">ignore</code> is specified for the <code class="literal">ON_ERROR</code>
        option.
       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="CREATE-INDEX-PROGRESS-REPORTING"><div class="titlepage"><div><div><h3 class="title">27.4.4. CREATE INDEX Progress Reporting <a href="#CREATE-INDEX-PROGRESS-REPORTING" class="id_link">#</a></h3></div></div></div><a id="id-1.6.14.9.6.2" class="indexterm"></a><p>
    Whenever <code class="command">CREATE INDEX</code> or <code class="command">REINDEX</code> is running, the

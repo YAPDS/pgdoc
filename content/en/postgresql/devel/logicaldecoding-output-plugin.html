@@ -39,7 +39,7 @@ url = "/postgresql/devel/logicaldecoding-output-plugin.html"
         </p></dd><dt id="PGOUTPUT-OPTIONS-PUBLICATION-NAMES"><span class="term"><code class="varname">publication_names</code> (<code class="type">string</code>)</span> <a href="#PGOUTPUT-OPTIONS-PUBLICATION-NAMES" class="id_link">#</a></dt><dd><p>
          A comma-separated list of publication names to subscribe to.
          The individual publication names are treated
-         as standard objects names and can be quoted the same as needed.
+         as standard object names and can be quoted as needed.
          At least one publication name is required.
         </p></dd><dt id="PGOUTPUT-OPTIONS-BINARY"><span class="term"><code class="varname">binary</code> (<code class="type">boolean</code>)</span> <a href="#PGOUTPUT-OPTIONS-BINARY" class="id_link">#</a></dt><dd><p>
          Enables binary transfer mode.  Binary mode is faster
@@ -68,7 +68,7 @@ url = "/postgresql/devel/logicaldecoding-output-plugin.html"
          This requires protocol version 4 or higher.
         </p></dd><dt id="PGOUTPUT-OPTIONS-TWO-PHASE"><span class="term"><code class="varname">two_phase</code> (<code class="type">boolean</code>)</span> <a href="#PGOUTPUT-OPTIONS-TWO-PHASE" class="id_link">#</a></dt><dd><p>
          Enables sending two-phase transactions.
-         Minimum protocol version 3 is required to turn it on.
+         This requires protocol version 3 or higher.
          The default is <code class="literal">off</code>.
         </p></dd><dt id="PGOUTPUT-OPTIONS-ORIGIN"><span class="term"><code class="varname">origin</code> (<code class="type">enum</code>)</span> <a href="#PGOUTPUT-OPTIONS-ORIGIN" class="id_link">#</a></dt><dd><p>
          Specifies whether to send changes by their origin.  Possible values are
