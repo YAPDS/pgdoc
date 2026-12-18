@@ -92,13 +92,17 @@ url = "/postgresql/devel/runtime-config-client.html"
       </span> <a href="#GUC-ROW-SECURITY" class="id_link">#</a></dt><dd><p>
         This variable controls whether to raise an error in lieu of applying a
         row security policy.  When set to <code class="literal">on</code>, policies apply
-        normally.  When set to <code class="literal">off</code>, queries fail which would
-        otherwise apply at least one policy.  The default is <code class="literal">on</code>.
+        normally.  When set to <code class="literal">off</code>, queries fail if they
+        reference a table that has row security enabled and the current user
+        does not bypass row security for that table, even if no rows would be
+        filtered or the table has no policies.  The default is
+        <code class="literal">on</code>.
         Change to <code class="literal">off</code> where limited row visibility could cause
         incorrect results; for example, <span class="application">pg_dump</span> makes that
         change by default.  This variable has no effect on roles which bypass
-        every row security policy, to wit, superusers and roles with
-        the <code class="literal">BYPASSRLS</code> attribute.
+        row security for the table, i.e., superusers, roles with the
+        <code class="literal">BYPASSRLS</code> attribute, and table owners (unless
+        <code class="literal">FORCE ROW LEVEL SECURITY</code> is enabled).
        </p><p>
         For more information on row security policies,
         see <a class="xref" href="sql-createpolicy.html" title="CREATE POLICY"><span class="refentrytitle">CREATE POLICY</span></a>.
