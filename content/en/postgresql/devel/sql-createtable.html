@@ -774,11 +774,13 @@ WITH ( MODULUS <em class="replaceable"><code>numeric_literal</code></em>, REMAIN
       an operator class, operator class parameters, and/or ordering options;
       these are described fully under <a class="xref" href="sql-createindex.html" title="CREATE INDEX"><span class="refentrytitle">CREATE INDEX</span></a>.
      </p><p>
-      The access method must support <code class="literal">amgettuple</code> (see <a class="xref" href="indexam.html" title="Chapter 63. Index Access Method Interface Definition">Chapter 63</a>); at present this means <acronym class="acronym">GIN</acronym>
-      cannot be used.  Although it's allowed, there is little point in using
-      B-tree or hash indexes with an exclusion constraint, because this
-      does nothing that an ordinary unique constraint doesn't do better.
-      So in practice the access method will always be <acronym class="acronym">GiST</acronym> or
+      The access method must support either <code class="function">amgetbatch</code>
+      or <code class="function">amgettuple</code> (see <a class="xref" href="indexam.html" title="Chapter 63. Index Access Method Interface Definition">Chapter 63</a>); at
+      present this means <acronym class="acronym">GIN</acronym> cannot be used.  Although
+      it's allowed, there is little point in using B-tree or hash indexes
+      with an exclusion constraint, because this does nothing that an
+      ordinary unique constraint doesn't do better.  So in practice the
+      access method will always be <acronym class="acronym">GiST</acronym> or
       <acronym class="acronym">SP-GiST</acronym>.
      </p><p>
       The <em class="replaceable"><code>predicate</code></em> allows you to specify an

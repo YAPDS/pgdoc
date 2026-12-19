@@ -65,6 +65,8 @@ typedef struct IndexAmRoutine
     bool        amconsistentordering;
     /* does AM support backward scanning? */
     bool        amcanbackward;
+    /* does AM support mark/restore of a scan position? */
+    bool        amcanmarkpos;
     /* does AM support UNIQUE indexes? */
     bool        amcanunique;
     /* does AM support multi-column indexes? */
@@ -114,11 +116,13 @@ typedef struct IndexAmRoutine
     amadjustmembers_function amadjustmembers; /* can be NULL */
     ambeginscan_function ambeginscan;
     amrescan_function amrescan;
+    amgetbatch_function amgetbatch; /* can be NULL */
+    amunguardbatch_function amunguardbatch; /* can be NULL */
+    amkillitemsbatch_function amkillitemsbatch; /* can be NULL */
     amgettuple_function amgettuple;     /* can be NULL */
     amgetbitmap_function amgetbitmap;   /* can be NULL */
     amendscan_function amendscan;
-    ammarkpos_function ammarkpos;       /* can be NULL */
-    amrestrpos_function amrestrpos;     /* can be NULL */
+    amposreset_function amposreset; /* can be NULL */
 
     /* interface functions to support parallel index scans */
     amestimateparallelscan_function amestimateparallelscan;    /* can be NULL */
@@ -161,7 +165,7 @@ typedef struct IndexAmRoutine
   </p><p>
    Some of the flag fields of <code class="structname">IndexAmRoutine</code> have nonobvious
    implications.  The requirements of <code class="structfield">amcanunique</code>
-   are discussed in <a class="xref" href="index-unique-checks.html" title="63.5. Index Uniqueness Checks">Section 63.5</a>.
+   are discussed in <a class="xref" href="index-unique-checks.html" title="63.6. Index Uniqueness Checks">Section 63.6</a>.
    The <code class="structfield">amcanmulticol</code> flag asserts that the
    access method supports multi-key-column indexes, while
    <code class="structfield">amoptionalkey</code> asserts that it allows scans

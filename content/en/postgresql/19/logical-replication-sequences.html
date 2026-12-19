@@ -68,7 +68,22 @@ url = "/postgresql/19/logical-replication-sequences.html"
      cached batch has been consumed. As a result, sequence value drift cannot
      be detected by LSN comparison when sequence increments fall within the
      same cached block (typically 32 values).
-    </p></div></div><div class="sect2" id="LOGICAL-REPLICATION-SEQUENCES-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">29.7.3. Examples <a href="#LOGICAL-REPLICATION-SEQUENCES-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
+    </p></div><p>
+    If a switchover or failover to the subscriber is intended, the sequences
+    must be brought up to date first.  For a planned switchover, stop writes on
+    the publisher and then run
+    <a class="link" href="sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES">
+    <code class="command">ALTER SUBSCRIPTION ... REFRESH SEQUENCES</code></a>,
+    since a sequence synchronized while the publisher is still advancing can
+    be out of date again by the time of the switchover.  If
+    <code class="command">ALTER SUBSCRIPTION ... REFRESH SEQUENCES</code> cannot be
+    used, for example because the publisher is unavailable or is running a
+    version earlier than <span class="productname">PostgreSQL</span> 19, set the
+    sequences manually: copy their current values from the publisher if it is
+    reachable (for example using <span class="application">pg_dump</span>), or set
+    each sequence to a sufficiently high value determined from the tables
+    themselves.
+   </p></div><div class="sect2" id="LOGICAL-REPLICATION-SEQUENCES-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">29.7.3. Examples <a href="#LOGICAL-REPLICATION-SEQUENCES-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
     Create some sequences on the publisher.
 </p><pre class="programlisting">
 /* pub # */ CREATE SEQUENCE s1 START WITH 10 INCREMENT BY 1;

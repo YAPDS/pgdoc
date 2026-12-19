@@ -54,7 +54,7 @@ INSERT INTO <em class="replaceable"><code>table_name</code></em> [ AS <em class=
    not be blocked by concurrent activity.  Tables with unique indexes
    might block if concurrent sessions perform actions that lock or modify
    rows matching the unique index values being inserted;  the details
-   are covered in <a class="xref" href="index-unique-checks.html" title="63.5. Index Uniqueness Checks">Section 63.5</a>.
+   are covered in <a class="xref" href="index-unique-checks.html" title="63.6. Index Uniqueness Checks">Section 63.6</a>.
    <code class="literal">ON CONFLICT</code> can be used to specify an alternative
    action to raising a unique constraint or exclusion constraint
    violation error. (See <a class="xref" href="sql-insert.html#SQL-ON-CONFLICT" title="ON CONFLICT Clause">ON CONFLICT Clause</a> below.)

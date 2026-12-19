@@ -59,11 +59,17 @@ url = "/postgresql/devel/logical-replication-upgrade.html"
     <span class="application">pg_upgrade</span> attempts to migrate subscription
     dependencies which includes the subscription's table information present in
     <a class="link" href="catalog-pg-subscription-rel.html" title="52.55. pg_subscription_rel">pg_subscription_rel</a>
-    system catalog and also the subscription's replication origin. This allows
+    system catalog (including its sequence entries) and also the
+    subscription's replication origin. This allows
     logical replication on the new subscriber to continue from where the
     old subscriber was up to. Migration of subscription dependencies is only
     supported when the old cluster is version 17.0 or later. Subscription
     dependencies on clusters before version 17.0 will silently be ignored.
+   </p><p>
+    Sequence values on the upgraded subscriber are those the old subscriber
+    last synchronized and can lag behind the publisher.  See
+    <a class="xref" href="logical-replication-sequences.html#SEQUENCES-OUT-OF-SYNC" title="29.7.2. Refreshing Out-of-Sync Sequences">Section 29.7.2</a> for how to detect and refresh
+    out-of-sync sequences.
    </p><div class="note"><h3 class="title">Note</h3><p>
      Commit timestamps and origin data are not preserved during the upgrade.
      As a result, even if
@@ -81,7 +87,8 @@ url = "/postgresql/devel/logical-replication-upgrade.html"
     be able to upgrade the subscriptions. If these are not met an error
     will be reported.
    </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
-      All the subscription tables in the old subscriber should be in state
+      All the subscription tables and sequences in the old subscriber should be
+      in state
       <code class="literal">i</code> (initialize) or <code class="literal">r</code> (ready). This
       can be verified by checking <a class="link" href="catalog-pg-subscription-rel.html" title="52.55. pg_subscription_rel">pg_subscription_rel</a>.<code class="structfield">srsubstate</code>.
      </p></li><li class="listitem"><p>

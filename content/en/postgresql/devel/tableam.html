@@ -98,6 +98,11 @@ my_tableam_handler(PG_FUNCTION_ARGS)
   for <code class="literal">heap</code>, but if bitmap scan support is desired (it is
   optional), the block number needs to provide locality.
  </p><p>
+  Table access methods must support index scans that are driven by index
+  access methods implementing the <code class="function">amgetbatch</code> interface.
+  See <a class="xref" href="index-batch-scans.html" title="63.5. Batch Index Scans">Section 63.5</a> for details on consuming
+  <code class="function">amgetbatch</code> batches and managing the scan's position.
+ </p><p>
   For crash safety, an AM can use postgres' <a class="link" href="wal.html" title="Chapter 28. Reliability and the Write-Ahead Log"><acronym class="acronym">WAL</acronym></a>, or a custom implementation.
   If <acronym class="acronym">WAL</acronym> is chosen, either <a class="link" href="generic-wal.html" title="64.1. Generic WAL Records">Generic WAL Records</a> can be used,
   or a <a class="link" href="custom-rmgr.html" title="64.2. Custom WAL Resource Managers">Custom WAL Resource Manager</a> can be
