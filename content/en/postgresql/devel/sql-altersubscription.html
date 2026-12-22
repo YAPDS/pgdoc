@@ -270,7 +270,14 @@ ALTER SUBSCRIPTION <em class="replaceable"><code>name</code></em> RENAME TO <em 
           Skipping individual subtransactions is not supported.  Setting
           <code class="literal">NONE</code> resets the LSN.
          </p></dd></dl></div></dd><dt id="SQL-ALTERSUBSCRIPTION-PARAMS-NEW-OWNER"><span class="term"><em class="replaceable"><code>new_owner</code></em></span> <a href="#SQL-ALTERSUBSCRIPTION-PARAMS-NEW-OWNER" class="id_link">#</a></dt><dd><p>
-      The user name of the new owner of the subscription.
+      The user name of the new owner of the subscription. If
+      <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-CONFLICT-LOG-DESTINATION"><code class="literal">conflict_log_destination</code></a>
+      is set to <code class="literal">table</code> or <code class="literal">all</code>, ownership
+      of the associated conflict log table is changed as well. However, in
+      that case, changing the owner is not allowed while the subscription has
+      prepared transactions (see
+      <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-TWO-PHASE"><code class="literal">two_phase</code></a>),
+      because such a transaction may hold a lock on the conflict log table.
      </p></dd><dt id="SQL-ALTERSUBSCRIPTION-PARAMS-NEW-NAME"><span class="term"><em class="replaceable"><code>new_name</code></em></span> <a href="#SQL-ALTERSUBSCRIPTION-PARAMS-NEW-NAME" class="id_link">#</a></dt><dd><p>
       The new name for the subscription.
      </p></dd></dl></div><p>
