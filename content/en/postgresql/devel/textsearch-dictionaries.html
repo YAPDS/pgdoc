@@ -656,9 +656,11 @@ largehearted
     <code class="literal">armenian</code>,
     <code class="literal">basque</code>,
     <code class="literal">catalan</code>,
+    <code class="literal">czech</code>,
     <code class="literal">danish</code>,
     <code class="literal">dutch</code>,
     <code class="literal">dutch_porter</code>,
+    <code class="literal">earlymodernenglish</code>,
     <code class="literal">english</code>,
     <code class="literal">esperanto</code>,
     <code class="literal">estonian</code>,
@@ -674,16 +676,19 @@ largehearted
     <code class="literal">lithuanian</code>,
     <code class="literal">nepali</code>,
     <code class="literal">norwegian</code>,
+    <code class="literal">persian</code>,
     <code class="literal">polish</code>,
     <code class="literal">porter</code>,
     <code class="literal">portuguese</code>,
     <code class="literal">romanian</code>,
     <code class="literal">russian</code>,
     <code class="literal">serbian</code>,
+    <code class="literal">sesotho</code>,
     <code class="literal">spanish</code>,
     <code class="literal">swedish</code>,
     <code class="literal">tamil</code>,
     <code class="literal">turkish</code>,
+    <code class="literal">ukrainian</code>,
     and
     <code class="literal">yiddish</code>.
 
@@ -691,12 +696,15 @@ largehearted
     and the <code class="literal">dutch_porter</code> algorithm is an old stemmer
     for Dutch (it was called <code class="literal">dutch</code>
     in <span class="productname">PostgreSQL</span> releases before 19).
+    The <code class="literal">earlymodernenglish</code> algorithm is a variant of
+    the <code class="literal">english</code> stemmer for texts in Early Modern
+    English, such as Shakespeare's.
     The rest are the currently-recommended stemmers for their
     respective languages.
 
-    All these algorithms except <code class="literal">porter</code>
-    and <code class="literal">dutch_porter</code> have built-in dictionaries
-    provided, most with stopword lists attached.
+    All these algorithms except <code class="literal">porter</code>,
+    <code class="literal">dutch_porter</code>, and <code class="literal">earlymodernenglish</code>
+    have built-in dictionaries provided, most with stopword lists attached.
     For example, there is a built-in definition equivalent to
 
 </p><pre class="programlisting">
