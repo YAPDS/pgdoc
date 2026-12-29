@@ -216,6 +216,13 @@ CREATE DATABASE <em class="replaceable"><code>name</code></em>
    until <code class="command">CREATE DATABASE</code> completes.
    See <a class="xref" href="manage-ag-templatedbs.html" title="22.3. Template Databases">Section 22.3</a> for more information.
   </p><p>
+   A database that has subscriptions cannot be used as a template.
+   Subscriptions are not copied to the new database, and objects that belong
+   to a subscription, such as its conflict log table, cannot be copied
+   without it.  Drop the subscriptions first, or copy such a database with
+   <a class="xref" href="app-pgdump.html" title="pg_dump"><span class="refentrytitle"><span class="application">pg_dump</span></span></a> and <a class="xref" href="app-pgrestore.html" title="pg_restore"><span class="refentrytitle"><span class="application">pg_restore</span></span></a> using
+   <code class="option">--no-subscriptions</code>.
+  </p><p>
    The character set encoding specified for the new database must be
    compatible with the chosen locale settings (<code class="literal">LC_COLLATE</code> and
    <code class="literal">LC_CTYPE</code>).  If the locale is <code class="literal">C</code> (or equivalently
